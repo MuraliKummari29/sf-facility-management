@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Nearby Facilities">
+        <div class="slds-p-around_medium">
+            <lightning-input type="number" label="Radius (miles)" value={radius} onchange={handleRadiusChange}></lightning-input>
+            <lightning-button label="Search" onclick={handleSearch} class="slds-m-top_small"></lightning-button>
+        </div>
+
+        <template if:true={facilities.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={facilities}
+                columns={columns}>
+            </lightning-datatable>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>

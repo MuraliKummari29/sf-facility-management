@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Self_Assignment_Reason</fullName>
+    <active>true</active>
+    <description>Require reason when user assigns the Account to themselves.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(OwnerId),
+  OwnerId = $User.Id,
+  ISBLANK(Self_Assignment_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Self_Assignment_Reason__c</errorDisplayField>
+    <errorMessage>Please enter a reason for self-assigning this Account.</errorMessage>
+</ValidationRule>
